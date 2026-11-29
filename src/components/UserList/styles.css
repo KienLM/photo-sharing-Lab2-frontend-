@@ -1,0 +1,8 @@
+.user-list-row .MuiListItemButton-root {
+  min-width: 0;
+}
+
+.user-count {
+  margin-right: 6px;
+  flex-shrink: 0;
+}
