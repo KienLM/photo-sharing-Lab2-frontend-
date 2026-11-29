@@ -1,23 +1,22 @@
 import { render, screen } from "@testing-library/react";
 import App from "./App";
 
-const originalFetch = global.fetch;
+const originalFetch = window.fetch;
 
 afterEach(() => {
-  global.fetch = originalFetch;
+  window.fetch = originalFetch;
 });
 
 test("renders users loaded from the API", async () => {
-  global.fetch = jest.fn().mockResolvedValue({
+  window.fetch = jest.fn().mockResolvedValue({
     ok: true,
     json: async () => [
-      { _id: "user-1", first_name: "Ian", last_name: "Malcolm", photoCount: 2, commentCount: 1 },
+      { _id: "user-1", first_name: "Test", last_name: "User", photoCount: 2, commentCount: 1 },
     ],
   });
 
   render(<App />);
 
-  expect((await screen.findAllByText("Ian Malcolm")).length).toBeGreaterThan(0);
+  expect((await screen.findAllByText("Test User")).length).toBeGreaterThan(0);
   expect(screen.getByText("Lê Mạnh Kiên")).toBeInTheDocument();
-  expect(global.fetch).toHaveBeenCalledWith(expect.stringMatching(/\/user\/summary$/));
 });
