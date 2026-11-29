@@ -1,33 +1,23 @@
-# Photo Sharing - Lab 1, Problem 1
+﻿# Photo Sharing - Lab 2
 
-A simple React + Material-UI photo-sharing application, completed from the provided `photo-sharing-v1` starter project.
+React frontend for the Lab 2 photo-sharing application. Data is loaded from the Node.js backend and MongoDB Atlas.
 
-## Run locally
-
-In the project directory (the folder with `package.json`):
+## Run
 
 ```bash
 npm install
 npm start
 ```
 
-Open http://localhost:3000.
+The API URL is set in `.env` with `REACT_APP_API_URL`. The deployed backend is https://photo-sharing-lab2-2dcp.onrender.com.
 
-## Pages
+## Features
 
-- `/users` - user list (also available in the left sidebar)
-- `/users/:userId` - user information, with a link to that user's photos
-- `/photos/:userId` - all the user's photos, dates, and comments; comment authors link to their user details
+- User list and user details
+- User photos and comments
+- Extra Credit: photo and comment counts, plus a page listing a user's comments with links to the related photos
 
-## Where to make edits
+## Links
 
-- `src/components/TopBar/index.jsx` - student name, header text
-- `src/components/UserList/index.jsx` - clickable user list
-- `src/components/UserDetail/index.jsx` - user information
-- `src/components/UserPhotos/index.jsx` - photos and comments, time formatting
-- `src/components/*/styles.css` - component styles
-- `src/modelData/models.js` - example data
-- `public/images/` - image files referenced by `file_name` in the example data
-- `src/App.js` - routing and layout
-
-This version covers **Problem 1 only**, using the supplied model data. Problem 2 (fetching data from a server) and Extra Credit are not implemented.
+- Backend: https://photo-sharing-lab2-2dcp.onrender.com
+- Backend source: https://github.com/KienLM/photo-sharing-Lab2
